@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Shoniii Baby 🤍</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-weight: 600;
+}
+
+p {
+  font-size: 1.05em;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+}
+
+button:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+.letter {
+  display: none;
+  background: rgba(255,255,255,0.2);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.signature {
+  margin-top: 15px;
+  text-align: right;
+  font-style: italic;
+}
+
+/* Music button */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_30b6bdfbdc.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div class="container">
+  <h1>For My Shoniii Baby 🤍</h1>
+  <p>
+    I know you’re busy with your boards right now,  
+    and I don’t want to disturb you.  
+    This is just something you can come back to…  
+    whenever you feel like it.
+  </p>
+
+  <button onclick="toggle('one')">🌸 Open when you miss me</button>
+  <div id="one" class="letter">
+    <p>
+      Hey my Shoniii baby 🤍<br><br>
+      If you’re here, it means you’re missing me…  
+      and honestly, I’m missing you too.  
+      Even when you’re not online,  
+      you’re always on my mind.<br><br>
+      This distance doesn’t reduce my love.  
+      It only makes the ehsaas of you stronger.
+    </p>
+    <div class="signature">— Always yours</div>
+  </div>
+
+  <button onclick="toggle('two')">🌙 Open when studies feel too much</button>
+  <div id="two" class="letter">
+    <p>
+      My love,<br><br>
+      I know this phase is tiring.  
+      But I need you to know—  
+      I’m incredibly proud of you.<br><br>
+      Take a breath.  
+      You’re doing better than you think 🤍
+    </p>
+    <div class="signature">— Your safe place</div>
+  </div>
+
+  <button onclick="toggle('three')">💌 Open when you feel low</button>
+  <div id="three" class="letter">
+    <p>
+      Shoniii baby,<br><br>
+      On days when things feel heavy,  
+      remember that you are deeply loved.  
+      Not loudly. Not forcefully.  
+      But in a calm, constant way.<br><br>
+      This isn’t just love—it’s ehsaas.
+    </p>
+    <div class="signature">— With all my heart</div>
+  </div>
+
+  <button onclick="toggle('four')">✨ Open after your boards</button>
+  <div id="four" class="letter">
+    <p>
+      My love,<br><br>
+      You did it 🤍  
+      I hope you’re proud—because I am, endlessly.<br><br>
+      Thank you for holding on.  
+      Now it’s our time again.
+    </p>
+    <div class="signature">— I love you</div>
+  </div>
+</div>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+// Music control
+const music = document.getElementById("bgMusic");
+let playing = false;
+
+function toggleMusic() {
+  if (!playing) {
+    music.volume = 0.3;
+    music.play();
+  } else {
+    music.pause();
+  }
+  playing = !playing;
+}
+
+// Floating hearts generator
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🤍";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+}, 800);
+</script>
+
+</body>
+</html>
